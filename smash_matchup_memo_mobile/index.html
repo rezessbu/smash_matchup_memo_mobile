@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd23f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SmashMemo" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Smash Matchup Memo Ver.2 Icons</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Smash Matchup Memo</h1>
+      <p>自キャラ → 相手キャラ → 試合前メモ</p>
+    </div>
+  </header>
+
+  <div id="mobileInstallHint" class="install-hint">
+    Safariで開いて「共有」→「ホーム画面に追加」でアプリっぽく使えます。
+  </div>
+  <main>
+    <section id="screenMyCharacter" class="screen active">
+      <div class="title-card">
+        <h2>自キャラを選択</h2>
+        <p>まず、自分が使うキャラを選んでください。</p>
+      </div>
+      <input id="mySearch" class="search" type="text" placeholder="自キャラを検索..." />
+      <div id="myCharacterGrid" class="character-grid"></div>
+    </section>
+
+    <section id="screenOpponent" class="screen">
+      <button id="backToMyBtn" class="back-btn">← 自キャラ選択へ</button>
+      <div class="title-card selected-title">
+        <div id="selectedMyIcon" class="big-token"></div>
+        <div>
+          <h2 id="selectedMyName"></h2>
+          <p>相手キャラを選択</p>
+        </div>
+      </div>
+      <input id="opponentSearch" class="search" type="text" placeholder="相手キャラを検索..." />
+      <div id="opponentGrid" class="character-grid"></div>
+    </section>
+
+    <section id="screenMatchup" class="screen">
+      <button id="backToOpponentBtn" class="back-btn">← 相手キャラ選択へ</button>
+      <div class="matchup-hero">
+        <div class="fighter">
+          <div id="heroMyIcon" class="hero-icon"></div>
+          <div id="heroMyName" class="hero-name"></div>
+        </div>
+        <div class="vs-text">VS</div>
+        <div class="fighter">
+          <div id="heroOpponentIcon" class="hero-icon"></div>
+          <div id="heroOpponentName" class="hero-name"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label for="ratingSelect">相性評価</label>
+        <select id="ratingSelect">
+          <option value="未設定">未設定</option>
+          <option value="🟢 有利">🟢 有利</option>
+          <option value="🟩 微有利">🟩 微有利</option>
+          <option value="🟡 五分">🟡 五分</option>
+          <option value="🟧 微不利">🟧 微不利</option>
+          <option value="🔴 不利">🔴 不利</option>
+        </select>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="quick">試合前</button>
+        <button class="tab" data-tab="detail">詳細</button>
+        <button class="tab" data-tab="tournament">大会</button>
+        <button class="tab" data-tab="video">動画</button>
+      </nav>
+
+      <section id="tabQuick" class="tab-content active">
+        <div class="panel important-panel">
+          <h2>試合前メモ</h2>
+          <p class="hint">大会前・スマメイトのマッチング中に軽く見る用。</p>
+          <textarea id="quickMemo" placeholder="例：&#10;・焦って採掘しない&#10;・NBガード後のDA注意&#10;・崖展開を大事にする"></textarea>
+          <button id="saveQuickBtn" class="primary-btn">試合前メモを保存</button>
+        </div>
+      </section>
+
+      <section id="tabDetail" class="tab-content">
+        <div class="panel">
+          <h2>詳細対策</h2>
+          <label for="neutralMemo">差し合い</label><textarea id="neutralMemo" placeholder="立ち回り・差し返し・警戒技など"></textarea>
+          <label for="ledgeMemo">崖</label><textarea id="ledgeMemo" placeholder="崖上がり、崖狩り、崖展開など"></textarea>
+          <label for="recoveryMemo">復帰</label><textarea id="recoveryMemo" placeholder="復帰阻止、復帰ルートなど"></textarea>
+          <label for="killMemo">撃墜</label><textarea id="killMemo" placeholder="撃墜拒否、撃墜技、撃墜帯など"></textarea>
+          <label for="comboMemo">コンボ</label><textarea id="comboMemo" placeholder="確定コンボ、ベク変など"></textarea>
+          <button id="saveDetailBtn" class="primary-btn">詳細対策を保存</button>
+        </div>
+      </section>
+
+      <section id="tabTournament" class="tab-content">
+        <div class="panel"><h2>大会メモ</h2>
+          <div class="two-col"><input id="eventName" type="text" placeholder="大会名" /><input id="opponentName" type="text" placeholder="相手名" /></div>
+          <div class="two-col"><input id="resultText" type="text" placeholder="結果 例：1-2 負け" /><input id="eventDate" type="date" /></div>
+          <textarea id="eventNote" placeholder="反省・よかった点・次回意識すること"></textarea>
+          <button id="addTournamentBtn" class="primary-btn">大会メモを追加</button><div id="tournamentList"></div>
+        </div>
+      </section>
+
+      <section id="tabVideo" class="tab-content">
+        <div class="panel"><h2>動画メモ</h2>
+          <input id="videoTitle" type="text" placeholder="タイトル" />
+          <input id="videoUrl" type="url" placeholder="YouTube・配信URLなど" />
+          <textarea id="videoNote" placeholder="見るポイント"></textarea>
+          <button id="addVideoBtn" class="primary-btn">動画を追加</button><div id="videoList"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

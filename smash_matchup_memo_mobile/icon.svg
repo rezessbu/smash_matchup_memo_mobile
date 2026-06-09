@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#17171d"/>
+<rect x="52" y="72" width="408" height="304" rx="42" fill="#ffd23f"/>
+<text x="256" y="245" font-size="118" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" fill="#17171d">VS</text>
+<text x="256" y="335" font-size="56" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" fill="#17171d">MEMO</text>
+</svg>
